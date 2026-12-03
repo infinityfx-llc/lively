@@ -379,7 +379,7 @@ export function correctForParentScale(element: HTMLElement, [tx, ty]: readonly [
 }
 
 export function filterRemovedAnimators(children: React.ReactNode, toRemove: Set<string>, prefix: string) {
-    let array = Children.toArray(children),
+    let array = Children.toArray(children), // todo: use Children.forEach
         hasDynamicKeys = false;
 
     for (let i = 0; i < array.length; i++) {

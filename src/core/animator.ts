@@ -375,7 +375,7 @@ export default class Animator<T extends string> {
         this.trackList.forEach((track, i) => {
             const { cache } = from && i < from.tracks.size ? from.trackList[i] : {};
 
-            track.transition(cache, options);
+            track.transition(cache, options); // todo: check if passing undefined gets overriden by default parameter
         });
 
         this.dispatch('transitionstart');

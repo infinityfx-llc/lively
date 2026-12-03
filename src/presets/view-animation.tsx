@@ -1,6 +1,6 @@
 'use client';
 
-import { cloneElement, isValidElement } from "react";
+import { Children, cloneElement, isValidElement } from "react";
 import Animate, { AnimateProps } from "../animate";
 import { useVisible } from "../hooks";
 import Clip, { ClipOptions } from "../core/clip";
@@ -17,6 +17,7 @@ export default function ViewAnimation({
     exit = {},
     maxEnters = 1,
     maxExits = 0,
+    threshold = .35,
     ...props
 }: Omit<AnimateProps<'enter' | 'exit'>, 'children' | 'animate' | 'clips' | 'triggers' | 'stagger' | 'staggerLimit'> & {
     children: React.ReactElement;
@@ -40,8 +41,12 @@ export default function ViewAnimation({
      * @default 0
      */
     maxExits?: number;
+    /**
+     * @default .5
+     */
+    threshold?: number;
 }) {
-    const [ref, enters, exits] = useVisible(0);
+    const [ref, enters, exits] = useVisible(.35);
 
     return <Animate
         {...props}
@@ -54,11 +59,11 @@ export default function ViewAnimation({
             enter: [{ on: Math.min(enters, maxEnters), override: true }],
             exit: [{ on: Math.min(exits, maxExits), override: true }]
         }}>
-        {isValidElement(children) ?
-            cloneElement(children, {
+        {Children.map(children, child => isValidElement(child) ?
+            cloneElement(child, {
                 // @ts-expect-error
-                ref: mergeRefs(children.props.ref || null, ref)
+                ref: mergeRefs(child.props.ref || null, ref)
             }) :
-            children}
+            child)}
     </Animate>;
 }
